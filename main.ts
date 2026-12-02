@@ -4,14 +4,19 @@
 // Outside the grader, MAKEFUN_OUTPUT_DIR stands in for /output.
 
 import { cpSync, mkdirSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-const root = process.cwd();
+// Resolve from this file's location, not the working directory: the
+// grader may run the entrypoint from elsewhere, and process.cwd() then
+// points at a directory with no game/ or screenshots/ in it.
+const root = dirname(fileURLToPath(import.meta.url));
 
 mkdirSync(outDir, { recursive: true });
-cpSync(`${root}/game`, `${outDir}/game`, { recursive: true });
-cpSync(`${root}/screenshots`, `${outDir}/screenshots`, { recursive: true });
+cpSync(join(root, 'game'), join(outDir, 'game'), { recursive: true });
+cpSync(join(root, 'screenshots'), join(outDir, 'screenshots'), { recursive: true });
 
 const dossier = buildDossier(outDir, {
   text_max_bytes: 163840,
