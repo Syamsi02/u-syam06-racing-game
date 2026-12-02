@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Ridge GP — a tiny top-down racer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1240" height="760"></canvas>
+
+  <div id="hud">
+    <div class="hud-box" id="hud-lap">LAP 1/3</div>
+    <div class="hud-box" id="hud-speed">0 km/h</div>
+    <div class="hud-box" id="hud-time">0:00.0</div>
+    <div class="hud-box" id="hud-best">Best --:--.-</div>
+    <canvas id="minimap" width="220" height="135"></canvas>
+  </div>
+  <div id="hud-msg"></div>
+  <div id="banner" style="display:none">GO!</div>
+
+  <div id="menu" class="panel">
+    <h1>EMBER RIDGE GP</h1>
+    <p class="sub">A tiny top-down time-trial racer</p>
+    <p>Race <b>3 laps</b> of the Ember Ridge Circuit. Stay on the asphalt —
+       grass is slow. Beat your best lap.</p>
+    <p class="controls">
+      <b>Drive:</b> Arrow keys or WASD &nbsp;·&nbsp;
+      <b>Start:</b> Enter or click below &nbsp;·&nbsp;
+      <b>Restart:</b> R &nbsp;·&nbsp; <b>Pause:</b> P
+    </p>
+    <button id="btn-start">START RACE</button>
+    <p class="fine">No network, no build step — just this page.</p>
+  </div>
+
+  <div id="end" class="panel" style="display:none">
+    <h1 id="end-title">FINISH</h1>
+    <p id="end-stats"></p>
+    <button id="btn-again">RACE AGAIN (R)</button>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
